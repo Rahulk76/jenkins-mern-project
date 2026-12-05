@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jenkins MERN Deployment</title>
+</head>
+<body>
+    <h1>Jenkins Docker Deployment</h1>
+    <p id="message">Loading backend message...</p>
+
+    <script>
+        fetch("http://localhost:5001")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("message").innerText =
+                    data.message;
+            })
+            .catch(() => {
+                document.getElementById("message").innerText =
+                    "Backend connection failed";
+            });
+    </script>
+</body>
+</html>
